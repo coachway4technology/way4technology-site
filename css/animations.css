@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Way4Technology — animations (keyframes + reveal states)
+   All motion is disabled for users who prefer reduced motion (bottom of file).
+   ========================================================================== */
+
+@keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes floatX { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -12px); } }
+@keyframes orbDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, 30px) scale(1.12); } }
+@keyframes gridMove { to { background-position: 56px 56px, 56px 56px; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes iconPop { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-12deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes bars { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+
+.hero h1 .grad-text, .grad-text.animated { animation: gradShift 6s linear infinite; }
+.orb--1 { animation: orbDrift 14s ease-in-out infinite; }
+.orb--2 { animation: orbDrift 18s ease-in-out infinite reverse; }
+.orb--3 { animation: orbDrift 16s ease-in-out infinite; }
+.grid-floor { animation: gridMove 6s linear infinite; }
+.float-chip--1 { animation: floatY 5s ease-in-out infinite; }
+.float-chip--2 { animation: floatX 6.5s ease-in-out infinite; }
+.float-chip--3 { animation: floatY 5.8s ease-in-out infinite .6s; }
+.hero-photo--small { animation: floatY 7s ease-in-out infinite; }
+.marquee-track { animation: marquee 34s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Scroll reveal (driven by IntersectionObserver / GSAP in animations.js) */
+.js [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js [data-reveal="left"] { transform: translateX(-40px); }
+.js [data-reveal="right"] { transform: translateX(40px); }
+.js [data-reveal="zoom"] { transform: scale(.92); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+/* Split-text word reveal */
+.word { display: inline-block; overflow: hidden; vertical-align: top; }
+.word > span { display: inline-block; transform: translateY(110%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+.in .word > span, .words-in .word > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .word > span { transform: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
+}
